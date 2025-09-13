@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>API Connectivity Tester</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+      button {
+        padding: 10px 15px;
+        background: #0c3a56;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        margin: 5px;
+      }
+      .result {
+        margin-top: 20px;
+        padding: 15px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        background: #f9f9f9;
+      }
+      pre {
+        background: #eee;
+        padding: 10px;
+        overflow-x: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>API Connectivity Tester</h1>
+    <p>This page tests connectivity to your API endpoints.</p>
+
+    <div>
+      <button id="testApi">Test API Connection</button>
+      <button id="testWithData">Test with Form Data</button>
+    </div>
+
+    <div class="result" id="results">
+      <p>Results will appear here...</p>
+    </div>
+
+    <script>
+      $(document).ready(function () {
+        // Test basic API connectivity
+        $("#testApi").click(function () {
+          $("#results").html("<p>Testing connection to API...</p>");
+
+          $.ajax({
+            url: "https://mohallapaatshala.org/api/test.php",
+            type: "GET",
+            success: function (response) {
+              $("#results").html(`
+                            <h3>Success!</h3>
+                            <p>API is accessible.</p>
+                            <pre>${JSON.stringify(response, null, 2)}</pre>
+                        `);
+            },
+            error: function (xhr, status, error) {
+              $("#results").html(`
+                            <h3>Error</h3>
+                            <p>Status: ${status}</p>
+                            <p>Error: ${error}</p>
+                            <p>Response Text: ${xhr.responseText}</p>
+                            <p>Status Code: ${xhr.status}</p>
+                        `);
+              console.error("Error details:", xhr, status, error);
+            },
+          });
+        });
+
+        // Test with form data
+        $("#testWithData").click(function () {
+          $("#results").html("<p>Testing API with form data...</p>");
+
+          // Test data
+          var testData = {
+            name: "Test User",
+            email: "test@example.com",
+            amount: "100",
+            address: "Test Address",
+            phone: "1234567890",
+            pan: "ABCDE1234F",
+            tax_deduction: "yes",
+          };
+
+          $.ajax({
+            url: "https://mohallapaatshala.org/api/payment_process.php",
+            type: "POST",
+            data: testData,
+            success: function (response) {
+              $("#results").html(`
+                            <h3>Success!</h3>
+                            <p>Payment process API is working.</p>
+                            <pre>${response}</pre>
+                        `);
+            },
+            error: function (xhr, status, error) {
+              $("#results").html(`
+                            <h3>Error</h3>
+                            <p>Status: ${status}</p>
+                            <p>Error: ${error}</p>
+                            <p>Response Text: ${xhr.responseText}</p>
+                            <p>Status Code: ${xhr.status}</p>
+                        `);
+              console.error("Error details:", xhr, status, error);
+            },
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

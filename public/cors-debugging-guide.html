@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>CORS Debugging Guide</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        line-height: 1.6;
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+      h1 {
+        color: #0c3a56;
+        border-bottom: 2px solid #eee;
+        padding-bottom: 10px;
+      }
+      h2 {
+        color: #0c3a56;
+        margin-top: 30px;
+      }
+      code {
+        background: #f5f5f5;
+        padding: 2px 5px;
+        border-radius: 3px;
+        font-family: monospace;
+      }
+      pre {
+        background: #f5f5f5;
+        padding: 15px;
+        border-radius: 5px;
+        overflow-x: auto;
+      }
+      .tool {
+        background: #f0f7ff;
+        border-left: 4px solid #0c3a56;
+        padding: 10px 15px;
+        margin: 15px 0;
+      }
+      .error {
+        background: #fff0f0;
+        border-left: 4px solid #d00;
+        padding: 10px 15px;
+        margin: 15px 0;
+      }
+      .solution {
+        background: #f0fff0;
+        border-left: 4px solid #0a0;
+        padding: 10px 15px;
+        margin: 15px 0;
+      }
+      a {
+        color: #0c3a56;
+      }
+      ul li {
+        margin-bottom: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>CORS Debugging Guide for Mohalla Paatshala</h1>
+
+    <h2>Understanding CORS Errors</h2>
+    <p>
+      CORS (Cross-Origin Resource Sharing) is a security feature implemented by
+      browsers to prevent websites from making unauthorized requests to
+      different domains. When your local development server at
+      <code>http://192.168.1.4:3000</code> tries to access the API at
+      <code>https://mohallapaatshala.org</code>, the browser checks if the
+      server allows this cross-origin request.
+    </p>
+
+    <div class="error">
+      <strong>Common CORS Error:</strong>
+      <pre>
+Access to XMLHttpRequest at 'https://mohallapaatshala.org/api/test.php' from origin 'http://192.168.1.4:3000' has been blocked by CORS policy: The 'Access-Control-Allow-Origin' header has a value 'https://mohallapaatshala.org' that is not equal to the supplied origin.</pre
+      >
+    </div>
+
+    <h2>Our Solution</h2>
+
+    <p>We've implemented two approaches to fix this issue:</p>
+
+    <div class="solution">
+      <h3>1. API Updates</h3>
+      <p>The PHP files on the server have been updated to:</p>
+      <ul>
+        <li>
+          Accept requests from your local development IP
+          <code>192.168.1.4:3000</code>
+        </li>
+        <li>Support both form-encoded and JSON data</li>
+        <li>Handle OPTIONS preflight requests properly</li>
+        <li>Include better error logging</li>
+      </ul>
+    </div>
+
+    <div class="solution">
+      <h3>2. Local Proxy API</h3>
+      <p>
+        A Next.js API route at <code>/api/proxy</code> has been created that:
+      </p>
+      <ul>
+        <li>Acts as a middleman between your frontend and the remote API</li>
+        <li>Routes requests from your local code to the remote server</li>
+        <li>
+          Bypasses CORS restrictions entirely (since server-to-server requests
+          don't have CORS limitations)
+        </li>
+      </ul>
+    </div>
+
+    <h2>Diagnostic Tools</h2>
+
+    <div class="tool">
+      <h3><a href="/cors-test.html">CORS Header Debugger</a></h3>
+      <p>
+        This tool shows you exactly what headers are being sent and received
+        during API requests.
+      </p>
+    </div>
+
+    <div class="tool">
+      <h3><a href="/api-tester.html">API Connectivity Tester</a></h3>
+      <p>Simple jQuery-based tool to test basic API connectivity.</p>
+    </div>
+
+    <div class="tool">
+      <h3><a href="/comprehensive-test.html">Comprehensive API Test</a></h3>
+      <p>Tests multiple request methods (Fetch, XHR, jQuery) and endpoints.</p>
+    </div>
+
+    <div class="tool">
+      <h3><a href="/direct-test.html">Direct Form Submission Test</a></h3>
+      <p>Basic form that directly submits to the API.</p>
+    </div>
+
+    <h2>Third-Party Cookie Warning</h2>
+
+    <p>
+      You might have seen this warning:
+      <code
+        >Chrome is moving towards a new experience that allows users to choose
+        to browse without third-party cookies.</code
+      >
+    </p>
+    <p>
+      This is just an informational message from Chrome about its privacy
+      changes and not related to your CORS issue. Modern browsers are phasing
+      out third-party cookies for privacy reasons. This shouldn't affect your
+      direct API communication with the server.
+    </p>
+
+    <h2>Troubleshooting Steps</h2>
+
+    <ol>
+      <li>
+        Check if the API server is accessible using the diagnostic tools above
+      </li>
+      <li>
+        Verify that your local development server is running at the expected
+        IP/port
+      </li>
+      <li>
+        Test both direct API calls and proxy-based calls to determine which
+        works better
+      </li>
+      <li>
+        Use browser developer tools (F12) to monitor network requests and
+        inspect errors
+      </li>
+      <li>Clear browser cache if old responses are being served</li>
+    </ol>
+  </body>
+</html>

@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="500" height="500">
+  <defs>
+    <radialGradient id="nodeGradient" cx="50%" cy="50%" r="50%" fx="50%" fy="50%">
+      <stop offset="0%" stop-color="#111" />
+      <stop offset="90%" stop-color="#000" />
+      <stop offset="100%" stop-color="#000" />
+    </radialGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feFlood flood-color="#00b894" flood-opacity="0.3" result="glowColor" />
+      <feComposite in="glowColor" in2="blur" operator="in" result="softGlow" />
+      <feMerge>
+        <feMergeNode in="softGlow" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <radialGradient id="bgGradient" cx="50%" cy="50%" r="70%" fx="50%" fy="50%">
+      <stop offset="0%" stop-color="#f8f9fa" />
+      <stop offset="100%" stop-color="#e9ecef" />
+    </radialGradient>
+  </defs>
+  
+  <style>
+    .node {
+      fill: url(#nodeGradient);
+      stroke: #00b894;
+      stroke-width: 4px;
+      filter: url(#glow);
+    }
+    .dashed-line {
+      fill: none;
+      stroke: #00b894;
+      stroke-width: 2px;
+      stroke-dasharray: 6 6;
+      stroke-dashoffset: 0;
+      filter: drop-shadow(0px 0px 2px rgba(0,184,148,0.3));
+    }
+    .solid-line {
+      fill: none;
+      stroke: #00b894;
+      stroke-width: 4px;
+      filter: drop-shadow(0px 0px 3px rgba(0,184,148,0.4));
+    }
+    .arrowhead {
+      fill: #00b894;
+      filter: drop-shadow(0px 0px 2px rgba(0,184,148,0.5));
+    }
+    text {
+      fill: white;
+      font-family: Arial, sans-serif;
+      font-weight: bold;
+      text-shadow: 0px 1px 3px rgba(0,0,0,0.3);
+      dominant-baseline: middle;
+    }
+  </style>
+  
+  <!-- Background -->
+  <rect x="0" y="0" width="500" height="500" fill="url(#bgGradient)" rx="16" ry="16" />
+  
+  <!-- Dashed Lines -->
+  <path id="teachers-community" class="dashed-line" d="M250,100 L100,200">
+    <animate attributeName="stroke-dashoffset" from="200" to="0" dur="1.5s" begin="0s" fill="freeze" />
+  </path>
+  
+  <path id="teachers-advisor" class="dashed-line" d="M250,100 L400,200">
+    <animate attributeName="stroke-dashoffset" from="200" to="0" dur="1.5s" begin="0.2s" fill="freeze" />
+  </path>
+  
+  <path id="community-health" class="dashed-line" d="M100,200 L170,400">
+    <animate attributeName="stroke-dashoffset" from="240" to="0" dur="1.5s" begin="0.4s" fill="freeze" />
+  </path>
+  
+  <path id="advisor-counselor" class="dashed-line" d="M400,200 L330,400">
+    <animate attributeName="stroke-dashoffset" from="240" to="0" dur="1.5s" begin="0.6s" fill="freeze" />
+  </path>
+  
+  <path id="health-counselor" class="dashed-line" d="M170,400 L330,400">
+    <animate attributeName="stroke-dashoffset" from="160" to="0" dur="1.5s" begin="0.8s" fill="freeze" />
+  </path>
+  
+  <!-- Solid Lines with Arrows -->
+  <path id="community-advisor" class="solid-line" d="M100,200 L400,200" stroke-dasharray="302" stroke-dashoffset="302">
+    <animate attributeName="stroke-dashoffset" from="302" to="0" dur="1.2s" begin="1.2s" fill="freeze" />
+  </path>
+  <polygon id="community-advisor-arrow" class="arrowhead" points="390,200 375,190 375,210" opacity="0">
+    <animate attributeName="opacity" from="0" to="1" dur="0.4s" begin="2.4s" fill="freeze" />
+  </polygon>
+  
+  <path id="health-advisor" class="solid-line" d="M170,400 L400,200" stroke-dasharray="302" stroke-dashoffset="302">
+    <animate attributeName="stroke-dashoffset" from="302" to="0" dur="1.2s" begin="1.4s" fill="freeze" />
+  </path>
+  <polygon id="health-advisor-arrow" class="arrowhead" points="390,210 375,190 365,225" opacity="0">
+    <animate attributeName="opacity" from="0" to="1" dur="0.4s" begin="2.6s" fill="freeze" />
+  </polygon>
+
+  <!-- Nodes (initially with opacity 0) -->
+  <circle id="children-node" class="node" cx="250" cy="250" r="50" opacity="0">
+    <animate attributeName="opacity" from="0" to="1" dur="0.8s" begin="0s" fill="freeze" />
+    <animate attributeName="r" values="45;50;48;50" dur="4s" repeatCount="indefinite" />
+    <animate attributeName="stroke-opacity" values="0.8;1;0.8" dur="3s" repeatCount="indefinite" />
+  </circle>
+  <text x="250" y="250" text-anchor="middle" font-size="16">Children</text>
+  
+  <circle id="teachers-node" class="node" cx="250" cy="100" r="35" opacity="0">
+    <animate attributeName="opacity" from="0" to="1" dur="0.8s" begin="0.1s" fill="freeze" />
+    <animate attributeName="r" values="30;35;33;35" dur="4s" repeatCount="indefinite" begin="0.2s" />
+    <animate attributeName="stroke-opacity" values="0.8;1;0.8" dur="3s" repeatCount="indefinite" begin="0.2s" />
+  </circle>
+  <text x="250" y="100" text-anchor="middle" font-size="14">Teachers</text>
+  
+  <circle id="community-node" class="node" cx="100" cy="200" r="35" opacity="0">
+    <animate attributeName="opacity" from="0" to="1" dur="0.8s" begin="0.2s" fill="freeze" />
+    <animate attributeName="r" values="30;35;33;35" dur="4s" repeatCount="indefinite" begin="0.4s" />
+    <animate attributeName="stroke-opacity" values="0.8;1;0.8" dur="3s" repeatCount="indefinite" begin="0.4s" />
+  </circle>
+  <text x="100" y="200" text-anchor="middle" font-size="14">Community</text>
+  
+  <circle id="advisor-node" class="node" cx="400" cy="200" r="35" opacity="0">
+    <animate attributeName="opacity" from="0" to="1" dur="0.8s" begin="0.3s" fill="freeze" />
+    <animate attributeName="r" values="30;35;33;35" dur="4s" repeatCount="indefinite" begin="0.6s" />
+    <animate attributeName="stroke-opacity" values="0.8;1;0.8" dur="3s" repeatCount="indefinite" begin="0.6s" />
+  </circle>
+  <text x="400" y="200" text-anchor="middle" font-size="14">Advisor</text>
+  
+  <circle id="health-node" class="node" cx="170" cy="400" r="35" opacity="0">
+    <animate attributeName="opacity" from="0" to="1" dur="0.8s" begin="0.4s" fill="freeze" />
+    <animate attributeName="r" values="30;35;33;35" dur="4s" repeatCount="indefinite" begin="0.8s" />
+    <animate attributeName="stroke-opacity" values="0.8;1;0.8" dur="3s" repeatCount="indefinite" begin="0.8s" />
+  </circle>
+  <text x="170" y="400" text-anchor="middle" font-size="14">Health</text>
+  
+  <circle id="counselor-node" class="node" cx="330" cy="400" r="35" opacity="0">
+    <animate attributeName="opacity" from="0" to="1" dur="0.8s" begin="0.5s" fill="freeze" />
+    <animate attributeName="r" values="30;35;33;35" dur="4s" repeatCount="indefinite" begin="1s" />
+    <animate attributeName="stroke-opacity" values="0.8;1;0.8" dur="3s" repeatCount="indefinite" begin="1s" />
+  </circle>
+  <text x="330" y="400" text-anchor="middle" font-size="14">Counselor</text>
+</svg> 

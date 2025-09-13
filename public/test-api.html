@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Simple API Test</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+      button {
+        padding: 10px;
+        margin: 10px 0;
+      }
+      .result {
+        padding: 10px;
+        background: #f0f0f0;
+        border: 1px solid #ddd;
+        margin-top: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>API Connection Test</h1>
+
+    <button id="testRelative">Test Relative URL</button>
+    <button id="testAbsolute">Test Absolute URL</button>
+
+    <div class="result" id="result">Results will appear here...</div>
+
+    <script>
+      // Simple fetch wrapper
+      async function fetchAPI(url) {
+        document.getElementById("result").innerHTML = `Testing ${url}...`;
+
+        try {
+          const response = await fetch(url);
+          const data = await response.json();
+          document.getElementById("result").innerHTML = `
+                    <h3>Success!</h3>
+                    <p>Status: ${response.status}</p>
+                    <pre>${JSON.stringify(data, null, 2)}</pre>
+                `;
+        } catch (error) {
+          document.getElementById("result").innerHTML = `
+                    <h3>Error!</h3>
+                    <p>${error.message}</p>
+                `;
+        }
+      }
+
+      // Attach event listeners
+      document.getElementById("testRelative").addEventListener("click", () => {
+        fetchAPI("/api/test.php");
+      });
+
+      document.getElementById("testAbsolute").addEventListener("click", () => {
+        fetchAPI("https://mohallapaatshala.org/api/test.php");
+      });
+    </script>
+  </body>
+</html>

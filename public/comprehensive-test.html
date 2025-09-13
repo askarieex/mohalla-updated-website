@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Comprehensive API Test</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .test-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background: #f9f9f9;
+        }
+        h2 {
+            margin-top: 0;
+            color: #333;
+        }
+        button {
+            padding: 10px 15px;
+            margin: 5px;
+            background: #0c3a56;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .result {
+            margin-top: 15px;
+            padding: 10px;
+            background: #f0f0f0;
+            border: 1px solid #ddd;
+            min-height: 50px;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+        .test-options {
+            margin: 10px 0;
+        }
+        .success {
+            color: green;
+            font-weight: bold;
+        }
+        .error {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>Comprehensive API Testing</h1>
+    <p>This page tests API connectivity using multiple methods and options.</p>
+    
+    <div class="test-options">
+        <label for="testUrl">Test URL:</label>
+        <select id="testUrl">
+            <option value="/api/test.php">Relative: /api/test.php</option>
+            <option value="./api/test.php">Relative: ./api/test.php</option>
+            <option value="https://mohallapaatshala.org/api/test.php">Absolute: https://mohallapaatshala.org/api/test.php</option>
+        </select>
+    </div>
+    
+    <div class="test-section">
+        <h2>Fetch API Test</h2>
+        <button id="fetchGet">Test with Fetch</button>
+        <div class="result" id="fetchResult">Click button to test...</div>
+    </div>
+    
+    <div class="test-section">
+        <h2>jQuery Test</h2>
+        <button id="jqueryGet">Test with jQuery GET</button>
+        <button id="jqueryAjax">Test with jQuery AJAX</button>
+        <div class="result" id="jqueryResult">Click button to test...</div>
+    </div>
+    
+    <div class="test-section">
+        <h2>XML Http Request Test</h2>
+        <button id="xhrTest">Test with XHR</button>
+        <div class="result" id="xhrResult">Click button to test...</div>
+    </div>
+    
+    <div class="test-section">
+        <h2>Payment Process Test (POST)</h2>
+        <button id="testPayment">Test Payment Process</button>
+        <div class="result" id="paymentResult">Click button to test...</div>
+    </div>
+    
+    <script>
+        // Get the selected URL
+        function getSelectedUrl() {
+            return document.getElementById('testUrl').value;
+        }
+        
+        // Fetch API Test
+        document.getElementById('fetchGet').addEventListener('click', async () => {
+            const resultDiv = document.getElementById('fetchResult');
+            resultDiv.innerHTML = 'Testing...';
+            
+            try {
+                const url = getSelectedUrl();
+                const response = await fetch(url);
+                const data = await response.json();
+                
+                resultDiv.innerHTML = `
+                    <span class="success">Success!</span>
+                    <p>Status: ${response.status}</p>
+                    <pre>${JSON.stringify(data, null, 2)}</pre>
+                `;
+            } catch (error) {
+                resultDiv.innerHTML = `
+                    <span class="error">Error!</span>
+                    <p>${error.message}</p>
+                `;
+                console.error('Fetch error:', error);
+            }
+        });
+        
+        // jQuery GET Test
+        $('#jqueryGet').click(function() {
+            const resultDiv = $('#jqueryResult');
+            resultDiv.html('Testing with jQuery GET...');
+            
+            const url = getSelectedUrl();
+            $.get(url)
+                .done(function(data) {
+                    resultDiv.html(`
+                        <span class="success">Success!</span>
+                        <pre>${JSON.stringify(data, null, 2)}</pre>
+                    `);
+                })
+                .fail(function(xhr, status, error) {
+                    resultDiv.html(`
+                        <span class="error">Error!</span>
+                        <p>Status: ${status}</p>
+                        <p>Error: ${error}</p>
+                    `);
+                    console.error('jQuery GET error:', xhr, status, error);
+                });
+        });
+        
+        // jQuery AJAX Test
+        $('#jqueryAjax').click(function() {
+            const resultDiv = $('#jqueryResult');
+            resultDiv.html('Testing with jQuery AJAX...');
+            
+            const url = getSelectedUrl();
+            $.ajax({
+                url: url,
+                type: 'GET',
+                dataType: 'json',
+                success: function(data) {
+                    resultDiv.html(`
+                        <span class="success">Success!</span>
+                        <pre>${JSON.stringify(data, null, 2)}</pre>
+                    `);
+                },
+                error: function(xhr, status, error) {
+                    resultDiv.html(`
+                        <span class="error">Error!</span>
+                        <p>Status: ${status}</p>
+                        <p>Error: ${error}</p>
+                        <p>Response Text: ${xhr.responseText}</p>
+                    `);
+                    console.error('jQuery AJAX error:', xhr, status, error);
+                }
+            });
+        });
+        
+        // XHR Test
+        document.getElementById('xhrTest').addEventListener('click', () => {
+            const resultDiv = document.getElementById('xhrResult');
+            resultDiv.innerHTML = 'Testing with XHR...';
+            
+            const url = getSelectedUrl();
+            const xhr = new XMLHttpRequest();
+            
+            xhr.onload = function() {
+                if (xhr.status >= 200 && xhr.status < 300) {
+                    try {
+                        const data = JSON.parse(xhr.responseText);
+                        resultDiv.innerHTML = `
+                            <span class="success">Success!</span>
+                            <p>Status: ${xhr.status}</p>
+                            <pre>${JSON.stringify(data, null, 2)}</pre>
+                        `;
+                    } catch (e) {
+                        resultDiv.innerHTML = `
+                            <span class="error">Error parsing JSON!</span>
+                            <p>${e.message}</p>
+                            <p>Raw response: ${xhr.responseText}</p>
+                        `;
+                    }
+                } else {
+                    resultDiv.innerHTML = `
+                        <span class="error">Error!</span>
+                        <p>Status: ${xhr.status}</p>
+                        <p>Response: ${xhr.statusText}</p>
+                    `;
+                }
+            };
+            
+            xhr.onerror = function() {
+                resultDiv.innerHTML = `
+                    <span class="error">Network Error!</span>
+                    <p>Could not connect to the server.</p>
+                `;
+            };
+            
+            xhr.open('GET', url);
+            xhr.send();
+        });
+        
+        // Payment Process Test
+        document.getElementById('testPayment').addEventListener('click', () => {
+            const resultDiv = document.getElementById('paymentResult');
+            resultDiv.innerHTML = 'Testing payment process...';
+            
+            // Create test data
+            const testData = {
+                name: "Test User",
+                email: "test@example.com",
+                amount: "100",
+                address: "Test Address",
+                phone: "1234567890",
+                pan: "ABCDE1234F"
+            };
+            
+            // Get base URL from the selected test URL
+            const selectedUrl = getSelectedUrl();
+            const baseUrl = selectedUrl.substring(0, selectedUrl.lastIndexOf('/'));
+            const paymentUrl = baseUrl + '/payment_process.php';
+            
+            $.ajax({
+                url: paymentUrl,
+                type: 'POST',
+                data: testData,
+                success: function(data) {
+                    resultDiv.innerHTML = `
+                        <span class="success">Success!</span>
+                        <p>Response: ${data}</p>
+                    `;
+                },
+                error: function(xhr, status, error) {
+                    resultDiv.innerHTML = `
+                        <span class="error">Error!</span>
+                        <p>Status: ${status}</p>
+                        <p>Error: ${error}</p>
+                        <p>Response Text: ${xhr.responseText}</p>
+                    `;
+                    console.error('Payment test error:', xhr, status, error);
+                }
+            });
+        });
+    </script>
+</body>
+</html> 

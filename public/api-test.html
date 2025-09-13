@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>API Connection Test</title>
+    <style>
+      body {
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+          Roboto, "Helvetica Neue", Arial, sans-serif;
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px;
+        line-height: 1.6;
+        color: #333;
+      }
+      h1 {
+        color: #0b2b4a;
+        border-bottom: 2px solid #0b2b4a;
+        padding-bottom: 10px;
+      }
+      button {
+        background-color: #0b2b4a;
+        color: white;
+        border: none;
+        padding: 10px 15px;
+        border-radius: 4px;
+        cursor: pointer;
+        margin: 10px 0;
+        font-size: 16px;
+      }
+      button:hover {
+        background-color: #164875;
+      }
+      .result {
+        background-color: #f5f5f5;
+        border: 1px solid #ddd;
+        padding: 15px;
+        margin-top: 20px;
+        border-radius: 4px;
+        white-space: pre-wrap;
+        word-break: break-all;
+      }
+      .success {
+        border-left: 4px solid green;
+      }
+      .error {
+        border-left: 4px solid red;
+      }
+      .loading {
+        display: inline-block;
+        margin-left: 10px;
+        animation: rotate 1s infinite linear;
+      }
+      @keyframes rotate {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Mohalla Paatshala Foundation - API Connection Test</h1>
+
+    <p>
+      This tool helps test the connection to the API endpoints to troubleshoot
+      payment gateway issues.
+    </p>
+
+    <div>
+      <button id="testAPIBtn">Test API Connection</button>
+      <span id="loading" style="display: none" class="loading">⚙️</span>
+    </div>
+
+    <div id="result" class="result" style="display: none"></div>
+
+    <h2>Instructions:</h2>
+    <ol>
+      <li>Click the "Test API Connection" button above</li>
+      <li>
+        If successful, you should see a JSON response with "status": "success"
+      </li>
+      <li>
+        If there's an error, check the error message and troubleshoot your
+        server configuration
+      </li>
+    </ol>
+
+    <h2>Common Issues:</h2>
+    <ul>
+      <li>
+        <strong>404 Not Found:</strong> Ensure the API files are properly
+        uploaded to the server
+      </li>
+      <li>
+        <strong>CORS Error:</strong> Check the CORS headers in your .htaccess
+        file
+      </li>
+      <li>
+        <strong>PHP Not Running:</strong> Make sure PHP is enabled on your
+        server
+      </li>
+    </ul>
+
+    <script>
+      document
+        .getElementById("testAPIBtn")
+        .addEventListener("click", async function () {
+          const resultDiv = document.getElementById("result");
+          const loadingSpan = document.getElementById("loading");
+
+          // Show loading indicator
+          loadingSpan.style.display = "inline-block";
+          resultDiv.style.display = "none";
+          resultDiv.className = "result";
+
+          try {
+            // Try to fetch the test API
+            const response = await fetch("/api/test.php");
+
+            // Check if the response was successful
+            if (response.ok) {
+              const data = await response.json();
+              resultDiv.textContent = JSON.stringify(data, null, 2);
+              resultDiv.classList.add("success");
+            } else {
+              resultDiv.textContent = `API Error: Status ${response.status} (${response.statusText})`;
+              resultDiv.classList.add("error");
+            }
+          } catch (error) {
+            // Handle any errors
+            resultDiv.textContent = `Connection Error: ${error.message}\n\nThis typically indicates a CORS issue or that the API is not available.`;
+            resultDiv.classList.add("error");
+          } finally {
+            // Hide loading indicator and show result
+            loadingSpan.style.display = "none";
+            resultDiv.style.display = "block";
+          }
+        });
+    </script>
+  </body>
+</html>

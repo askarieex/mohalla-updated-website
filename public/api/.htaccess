@@ -1,0 +1,54 @@
+# Protect the config file and restrict direct access
+<Files "config.php">
+Order Allow,Deny
+Deny from all
+</Files>
+
+<Files "utils.php">
+Order Allow,Deny
+Deny from all
+</Files>
+
+# Secure logs directory
+<FilesMatch "\.log$">
+Order Allow,Deny
+Deny from all
+</FilesMatch>
+
+# Enable Cross-Origin Resource Sharing (CORS)
+<IfModule mod_headers.c>
+    # Allow multiple origins
+    SetEnvIf Origin "^http(s)?://(www\.)?(mohallapaatshala\.org|localhost:3000|127\.0\.0\.1:3000|192\.168\.1\.4:3000)$" origin=$0
+    Header set Access-Control-Allow-Origin "%{origin}e" env=origin
+    Header set Access-Control-Allow-Methods "GET, POST, OPTIONS"
+    Header set Access-Control-Allow-Headers "Content-Type, Accept, Authorization"
+    Header set Access-Control-Allow-Credentials "true"
+</IfModule>
+
+# Enable error reporting for debugging (comment out in production)
+php_flag display_errors On
+php_flag log_errors On
+php_value error_log logs/php-errors.log
+
+# Basic security headers
+<IfModule mod_headers.c>
+    Header set X-XSS-Protection "1; mode=block"
+    Header set X-Content-Type-Options "nosniff"
+    # Less restrictive CSP that allows necessary resources
+    Header set Content-Security-Policy "default-src 'self' 'unsafe-inline' 'unsafe-eval' https: data:;"
+</IfModule>
+
+# Process request methods correctly
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # Handle OPTIONS method for CORS preflight requests
+    RewriteCond %{REQUEST_METHOD} OPTIONS
+    RewriteRule ^(.*)$ $1 [R=200,L]
+</IfModule>
+
+# Protect vendor directory
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^vendor/.*$ - [F,L]
+</IfModule> 
